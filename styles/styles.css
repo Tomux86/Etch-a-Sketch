@@ -1,0 +1,17 @@
+body {
+    background-color: #363636;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#sec {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+}
+
+.grid {
+    height: 50px;
+    width: 50px;
+    border: 1px solid black;
+}
