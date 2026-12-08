@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
     background-color: #DEDEDE;
     display: flex;
@@ -8,11 +12,12 @@ body {
 }
 
 #container {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  height: 960px;
+  width: 960px;
 }
 
 .grid {
-    height: 50px;
-    width: 50px;
     border: 1px solid black;
 }

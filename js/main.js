@@ -1,9 +1,11 @@
 function createGrid(size, n) {
+    const squareSize = 960 / n;
     const container = document.getElementById("container");
-    container.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
     
     for (let i = 0; i < size; i++) {
         const newDiv = document.createElement("div");
+        newDiv.style.width = `${squareSize}px`;
+        newDiv.style.height = `${squareSize}px`;
         newDiv.classList.add("grid");
         container.appendChild(newDiv);
     }
