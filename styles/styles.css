@@ -1,13 +1,14 @@
 body {
     background-color: #DEDEDE;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 2rem;
 }
 
 #container {
   display: grid;
-  grid-template-columns: repeat(16, 1fr);
 }
 
 .grid {
