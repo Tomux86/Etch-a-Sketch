@@ -6,6 +6,7 @@ function createGrid(size, n) {
         const newDiv = document.createElement("div");
         newDiv.style.width = `${squareSize}px`;
         newDiv.style.height = `${squareSize}px`;
+        newDiv.style.backgroundColor === "";
         newDiv.classList.add("grid");
         container.appendChild(newDiv);
     }
@@ -24,7 +25,17 @@ function hover() {
 
     divHover.forEach((elem) => {
         elem.addEventListener('mouseover', () => {
-            elem.style.backgroundColor = 'black';
+            if(elem.style.backgroundColor === "") {
+                let r = Math.floor(Math.random() * 256);
+                let g = Math.floor(Math.random() * 256);
+                let b = Math.floor(Math.random() * 256);
+                
+                elem.style.backgroundColor = `rgb(${r},${g}, ${b})`;
+            } else {
+                const num = Number(elem.style.opacity) || 0;
+                elem.style.opacity = `${Math.min(1, num + 0.1)}`;
+            }
+
         });
     });
 }
@@ -39,13 +50,16 @@ function main() {
 
     btn.addEventListener('click', () => {
         let n = prompt("Change grid size (max 100): ");
-        size = n*n;
-    
-        deleteGrid();
+        if(n !== null && 1 <= n && n <= 100) {
+            size = n*n; 
+                    
+            deleteGrid();
 
-        createGrid(size, n);
-        hover();
+            createGrid(size, n);
+            hover();
+        } 
     });
 }
 
 main();
+
